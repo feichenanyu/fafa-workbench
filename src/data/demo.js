@@ -153,28 +153,66 @@ export const EX_STORES = [
     tags: ['cert', 'df', 'ship', 'spot', 'r7'], svc: { daily: '300+', ship48: '98%', pick24: '97%', after: '1.2%' }, newMonthly: '20+', lead: '2–3 天',
     note: '运费按实际收货地址核算，包装费用按具体要求确认；现货 3 天内出货',
     goods: [
-      { id: 'rice', img: 'rice.jpg', name: '柴火大院 香稻贡米 5kg', spec: '5kg · 1 个规格', stock: '可供 860 袋', lead: '现货 2 天内出货', cat: '粮油米面 / 大米', brand: '柴火大院', now: 52.8, market: 79.9, ref: 54.9, ver: 'V1', review: 'approved', malls: ['杭州银行 · 年货节', '浙江电信 · 中秋国庆', '网易 · 生日'], orders: 186, gmv: 13207 },
-      { id: 'cashew', img: 'cashew.png', name: '三只松鼠 炭烧腰果 500g', spec: '500g · 1 个规格', stock: '可供 420 袋', lead: '现货 3 天内出货', cat: '休闲零食 / 坚果', brand: '三只松鼠', now: 38.5, market: 59.9, ref: 41.2, ver: 'V1', review: 'approved', malls: ['杭州银行 · 年货节', '吉利 · 双十一'], orders: 94, gmv: 4982 },
-      { id: 'blue', img: 'bluemoon.jpg', name: '蓝月亮 深层洁净洗衣液 3kg+1kg', spec: '套装 · 1 个规格', stock: '可供 300 套', lead: '现货 3 天内出货', cat: '家清日用 / 洗衣液', brand: '蓝月亮', now: 56.43, market: 79, ref: 57.9, ver: 'V2', type: 'chg', review: 'expired', submitted: '2026-11-17', due: '2026-11-24', malls: [], prevMalls: ['浙江电信 · 中秋国庆', '吉利 · 双十一'], orders: 77, gmv: 5390,
+      { id: 'rice', supply: '一件代发 · 含税', img: 'rice.jpg', name: '柴火大院 香稻贡米 5kg', spec: '5kg · 1 个规格', stock: '可供 860 袋', lead: '现货 2 天内出货', cat: '粮油米面 / 大米', brand: '柴火大院', now: 52.8, market: 79.9, ref: 54.9, ver: 'V1', review: 'approved', malls: ['杭州银行 · 年货节', '浙江电信 · 中秋国庆', '网易 · 生日'], orders: 186, gmv: 13207 },
+      { id: 'cashew', supply: '一件代发 · 含税', img: 'cashew.png', name: '三只松鼠 炭烧腰果 500g', spec: '500g · 1 个规格', stock: '可供 420 袋', lead: '现货 3 天内出货', cat: '休闲零食 / 坚果', brand: '三只松鼠', now: 38.5, market: 59.9, ref: 41.2, ver: 'V1', review: 'approved', malls: ['杭州银行 · 年货节', '吉利 · 双十一'], orders: 94, gmv: 4982 },
+      { id: 'blue', supply: '一件代发 · 含税', img: 'bluemoon.jpg', name: '蓝月亮 深层洁净洗衣液 3kg+1kg', spec: '套装 · 1 个规格', stock: '可供 300 套', lead: '现货 3 天内出货', cat: '家清日用 / 洗衣液', brand: '蓝月亮', now: 56.43, market: 79, ref: 57.9, ver: 'V2', type: 'chg', review: 'expired', submitted: '2026-11-17', due: '2026-11-24', malls: [], prevMalls: ['浙江电信 · 中秋国庆', '吉利 · 双十一'], orders: 77, gmv: 5390,
         changes: [['商品标题', '深层洁净洗衣液 3kg+1kg', '深层洁净洗衣液 3kg+1kg（2027 新包装）'], ['主图', '旧版包装图', '新版包装图（已上传）']], checks: [1, 1, 1, 1] },
-      { id: 'mac', img: 'macadamia.png', name: '百草味 奶油味夏威夷果 500g', spec: '500g · 1 个规格', stock: '可供 380 袋', lead: '现货 3 天内出货', cat: '休闲零食 / 坚果', brand: '百草味', now: 49.12, next: 54.8, market: 69, ref: 52.6, ver: 'V2', type: 'chg', review: 'pending', submitted: '2026-11-22', due: '2026-11-29', changes: [['专供代发价（含税）', '¥49.12', '¥54.80']], malls: ['杭州银行 · 年货节', '吉利 · 双十一'], orders: 63, gmv: 3870, checks: [1, 1, 1, 1] },
-      { id: 'crisps', img: 'crisps.png', name: '良品铺子 酥脆薄饼礼盒 800g', spec: '800g · 1 个规格', stock: '可供 260 盒', lead: '现货 3 天内出货', cat: '休闲零食 / 饼干', brand: '良品铺子', now: 42.85, market: 59, ref: 44.5, ver: 'V1', type: 'new', review: 'pending', malls: [], orders: 0, gmv: 0, checks: [1, 1, 0, 1], imgWarn: '主图含促销文字「买二送一」，与专供价不一致' },
-      { id: 'kleenex', img: 'kleenex.jpg', name: '舒洁 湿厕纸家庭装 80 抽 × 6 包', spec: '6 包 · 1 个规格', stock: '可供 500 提', lead: '现货次日发', cat: '家清日用 / 纸品', brand: '舒洁', now: 36.9, market: 45, ref: 33.44, ver: 'V1', type: 'new', review: 'pending', malls: [], orders: 0, gmv: 0, checks: [1, 1, 1, 1] }
+      { id: 'mac', supply: '一件代发 · 含税', img: 'macadamia.png', name: '百草味 奶油味夏威夷果 500g', spec: '500g · 1 个规格', stock: '可供 380 袋', lead: '现货 3 天内出货', cat: '休闲零食 / 坚果', brand: '百草味', now: 49.12, next: 54.8, market: 69, ref: 52.6, ver: 'V2', type: 'chg', review: 'pending', submitted: '2026-11-22', due: '2026-11-29', changes: [['专供代发价（含税）', '¥49.12', '¥54.80']], malls: ['杭州银行 · 年货节', '吉利 · 双十一'], orders: 63, gmv: 3870, checks: [1, 1, 1, 1] },
+      { id: 'crisps', supply: '一件代发 · 含税', img: 'crisps.png', name: '良品铺子 酥脆薄饼礼盒 800g', spec: '800g · 1 个规格', stock: '可供 260 盒', lead: '现货 3 天内出货', cat: '休闲零食 / 饼干', brand: '良品铺子', now: 42.85, market: 59, ref: 44.5, ver: 'V1', type: 'new', review: 'pending', malls: [], orders: 0, gmv: 0, checks: [1, 1, 0, 1], imgWarn: '主图含促销文字「买二送一」，与专供价不一致' },
+      { id: 'kleenex', supply: '一件代发 · 含税', img: 'kleenex.jpg', name: '舒洁 湿厕纸家庭装 80 抽 × 6 包', spec: '6 包 · 1 个规格', stock: '可供 500 提', lead: '现货次日发', cat: '家清日用 / 纸品', brand: '舒洁', now: 36.9, market: 45, ref: 33.44, ver: 'V1', type: 'new', review: 'pending', malls: [], orders: 0, gmv: 0, checks: [1, 1, 1, 1] }
     ] },
   { id: 'pd', src: '我邀请', name: '拍档福利专供店', ini: '拍', hue: '91,107,213', corp: '宁波拍档贸易有限公司', cert: '企业已认证', status: '合作中', since: '2026-08-03', until: '2026-12-15', contact: '李总 · 139****8820', cats: '酒水、生鲜卡券', city: '浙江宁波',
     tags: ['cert', 'df', 'ship', 'code', 'spot', 'nor7'], svc: { daily: '120+', ship48: '96%', pick24: '95%', after: '0.8%' }, newMonthly: '5+', lead: '3 天 / 发码即时',
     note: '酒水类不支持七天无理由；卡券类发码后不退',
     goods: [
-      { id: 'wine', img: 'wine.jpg', name: '窖藏五年 浓香型白酒礼盒 500ml×2', spec: '礼盒 · 1 个规格', stock: '可供 120 盒', lead: '现货 3 天内出货', cat: '酒水饮料 / 白酒', brand: '拍档精选', now: 268, market: 399, ref: 0, ver: 'V3', review: 'approved', malls: ['吉利 · 双十一', '杭州银行 · 年货节', '阿里巴巴 · 端午'], orders: 212, gmv: 81408 },
-      { id: 'jingmi', img: 'jingmi.jpg', name: '京觅 全球优采生鲜礼品卡 300 元', spec: '电子卡 · 1 个规格', stock: '可供 1,000 张', lead: '发码即时', cat: '卡券 / 生鲜卡', brand: '京觅', now: 276, market: 300, ref: 279, ver: 'V1', type: 'new', review: 'rejected', reason: '主图不合规', malls: [], orders: 0, gmv: 0, checks: [1, 0, 1, 1] }
+      { id: 'wine', supply: '一件代发 · 含税', img: 'wine.jpg', name: '窖藏五年 浓香型白酒礼盒 500ml×2', spec: '礼盒 · 1 个规格', stock: '可供 120 盒', lead: '现货 3 天内出货', cat: '酒水饮料 / 白酒', brand: '拍档精选', now: 268, market: 399, ref: 0, ver: 'V3', review: 'approved', malls: ['吉利 · 双十一', '杭州银行 · 年货节', '阿里巴巴 · 端午'], orders: 212, gmv: 81408 },
+      { id: 'jingmi', supply: '一件代发 · 含税', img: 'jingmi.jpg', name: '京觅 全球优采生鲜礼品卡 300 元', spec: '电子卡 · 1 个规格', stock: '可供 1,000 张', lead: '发码即时', cat: '卡券 / 生鲜卡', brand: '京觅', now: 276, market: 300, ref: 279, ver: 'V1', type: 'new', review: 'rejected', reason: '主图不合规', malls: [], orders: 0, gmv: 0, checks: [1, 0, 1, 1] }
     ] },
   { id: 'zj', src: '供应商邀请', name: '织锦家纺专供店', ini: '织', hue: '194,103,27', corp: '绍兴织锦家纺有限公司', cert: '企业已认证', status: '合作中', since: '2026-11-02', until: '2027-11-01', contact: '陈店长 · 136****5172', cats: '家纺床品', city: '浙江绍兴',
     tags: ['cert', 'df', 'ship', 'spot', 'r7'], svc: { daily: '60+', ship48: '92%', pick24: '90%', after: '2.1%' }, newMonthly: '8+', lead: '4 天 · 德邦',
     note: '大件默认德邦配送，偏远地区另计运费',
     goods: [
-      { id: 'muji', img: 'muji.jpg', name: '天然大豆纤维 冬被 200×230cm', spec: '200×230cm · 2 个规格', stock: '可供 90 床', lead: '现货 4 天内出货', cat: '家纺 / 被子', brand: '织锦', now: 189, next: 199, market: 359, ref: 0, ver: 'V2', type: 'chg', review: 'pending', submitted: '2026-11-24', due: '2026-12-01', changes: [['专供代发价（含税）', '¥189.00', '¥199.00'], ['主图', '白底单品图', '卧室场景图'], ['规格', '200×230cm、220×240cm', '新增 150×200cm']], malls: ['杭州银行 · 年货节'], orders: 18, gmv: 5022, checks: [1, 1, 1, 1] }
+      { id: 'muji', supply: '一件代发 · 含税', img: 'muji.jpg', name: '天然大豆纤维 冬被 200×230cm', spec: '200×230cm · 2 个规格', stock: '可供 90 床', lead: '现货 4 天内出货', cat: '家纺 / 被子', brand: '织锦', now: 189, next: 199, market: 359, ref: 0, ver: 'V2', type: 'chg', review: 'pending', submitted: '2026-11-24', due: '2026-12-01', changes: [['专供代发价（含税）', '¥189.00', '¥199.00'], ['主图', '白底单品图', '卧室场景图'], ['规格', '200×230cm、220×240cm', '新增 150×200cm']], malls: ['杭州银行 · 年货节'], orders: 18, gmv: 5022, checks: [1, 1, 1, 1] }
     ] }
 ];
+
+// 审核相似品：平台同款（猫超 / 京东售价）、本店其他供货、我的商城在售
+export const EX_SIMILAR = {
+  rice: [
+    { img: 'rice.jpg', name: '柴火大院 香稻贡米 5kg', spec: '5kg', price: 54.9, src: '平台同款 · 猫超', supply: '平台自营', lead: '现货 次日达' },
+    { img: 'rice.jpg', name: '十月稻田 香稻贡米 5kg', spec: '5kg', price: 49.9, src: '平台同款 · 京东', supply: '平台自营', lead: '现货 次日达' }
+  ],
+  cashew: [
+    { img: 'cashew.png', name: '三只松鼠 炭烧腰果 500g', spec: '500g', price: 41.2, src: '平台同款 · 猫超', supply: '平台自营', lead: '现货 次日达' },
+    { img: 'macadamia.png', name: '百草味 奶油味夏威夷果 500g', spec: '500g', price: 49.12, src: '本店其他供货', supply: '一件代发 · 含税', lead: '现货 3 天内出货' }
+  ],
+  blue: [
+    { img: 'bluemoon.jpg', name: '蓝月亮 深层洁净洗衣液 3kg+1kg', spec: '3kg+1kg', price: 57.9, src: '平台同款 · 猫超', supply: '平台自营', lead: '现货 次日达' },
+    { img: 'bluemoon.jpg', name: '立白 全效洁净洗衣液 3kg+1kg', spec: '3kg+1kg', price: 52.9, src: '平台同款 · 京东', supply: '平台自营', lead: '现货 次日达' }
+  ],
+  mac: [
+    { img: 'macadamia.png', name: '百草味 奶油味夏威夷果 500g', spec: '500g', price: 52.6, src: '平台同款 · 猫超', supply: '平台自营', lead: '现货 次日达' },
+    { img: 'cashew.png', name: '三只松鼠 炭烧腰果 500g', spec: '500g', price: 38.5, src: '本店其他供货', supply: '一件代发 · 含税', lead: '现货 3 天内出货' }
+  ],
+  crisps: [
+    { img: 'crisps.png', name: '良品铺子 酥脆薄饼礼盒 800g', spec: '800g', price: 44.5, src: '平台同款 · 猫超', supply: '平台自营', lead: '现货 次日达' },
+    { img: 'crisps.png', name: '奥利奥 夹心饼干礼盒 800g', spec: '800g', price: 39.9, src: '平台同款 · 京东', supply: '平台自营', lead: '现货 次日达' }
+  ],
+  kleenex: [
+    { img: 'kleenex.jpg', name: '舒洁 湿厕纸家庭装 80 抽 × 6 包', spec: '80 抽 × 6', price: 33.44, src: '平台同款 · 猫超', supply: '平台自营', lead: '现货 次日达' },
+    { img: 'kleenex.jpg', name: '维达 湿厕纸家庭装 80 抽 × 6 包', spec: '80 抽 × 6', price: 36.9, src: '平台同款 · 京东', supply: '平台自营', lead: '现货 次日达' }
+  ],
+  wine: [
+    { img: 'wine.jpg', name: '企业定制 酱香型白酒礼盒 500ml', spec: '500ml', price: 398, src: '我的商城在售', supply: '一件代发 · 含税', lead: '现货 2 天内出货' }
+  ],
+  jingmi: [
+    { img: 'jingmi.jpg', name: '京觅 全球优采生鲜礼品卡 300 元', spec: '300 元', price: 279, src: '平台同款 · 猫超', supply: '平台自营', lead: '发码即时' },
+    { img: 'jingmi.jpg', name: '生鲜提货卡 200 元（兑换码核销）', spec: '200 元', price: 198, src: '我的商城在售', supply: '一件代发 · 含税', lead: '发码即时' }
+  ],
+  muji: [
+    { img: 'muji.jpg', name: '大豆纤维四件套 1.8m', spec: '1.8m', price: 259, src: '我的商城在售', supply: '一件代发 · 含税', lead: '订货 7 天内出货' }
+  ]
+};
 
 export const EX_BUILD0 = [
   { phone: '186****3307', at: '11-22', st: '待卖家接受', note: '已是平台卖家，等卖家在「合作申请」里接受并报价' },

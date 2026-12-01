@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Shell from '../components/Shell'
 import { useToast } from '../components/Toast'
-import { EX_TODAY, EX_STORES, EX_BUILD0, EX_TAGS, EX_REASONS, EX_NOTICE, IMG } from '../data/demo'
+import { EX_TODAY, EX_STORES, EX_BUILD0, EX_TAGS, EX_REASONS, EX_NOTICE, EX_SIMILAR, IMG } from '../data/demo'
 
 const TODAY = new Date(EX_TODAY)
 const left = (d) => Math.round((new Date(d) - TODAY) / 86400000)
@@ -237,7 +237,6 @@ export default function StoreExclusive() {
               <span>联系人：<b style={{ color: 'var(--tx1)', fontWeight: 500 }}>{cs.contact}</b></span>
               <span>发货地：<b style={{ color: 'var(--tx1)', fontWeight: 500 }}>{cs.city}</b></span>
               <span>主营类目：<b style={{ color: 'var(--tx1)', fontWeight: 500 }}>{cs.cats}</b></span>
-              <span>供货方式：<b style={{ color: 'var(--tx1)', fontWeight: 500 }}>一件代发 · 含税</b></span>
               <span>合作有效期：<b style={{ color: 'var(--tx1)', fontWeight: 500 }}>{sinceDate}</b></span>
             </div>
           </div>
@@ -245,7 +244,7 @@ export default function StoreExclusive() {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 24px', marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--bd)' }}>
           <div className="krow" style={{ gridTemplateColumns: '62px repeat(4, minmax(0,1fr))' }}><span className="kl">服务能力</span><span><span className="kv">{cs.svc.daily}</span><span className="ks">日均发货单</span></span><span><span className="kv">{cs.svc.ship48}</span><span className="ks">48h 发货率</span></span><span><span className="kv">{cs.svc.pick24}</span><span className="ks">24h 揽收率</span></span><span><span className="kv">{cs.svc.after}</span><span className="ks">订单售后率</span></span></div>
-          <div className="krow" style={{ gridTemplateColumns: '62px repeat(4, minmax(0,1fr))' }}><span className="kl">商品能力</span><span><span className="kv">{cs.goods.filter(inSquare).length}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--tx3)' }}> / {cs.goods.length}</span></span><span className="ks">已通过 / 供货商品</span></span><span><span className="kv n">{cs.newMonthly}</span><span className="ks">月上新</span></span><span><span className="kv n">{avgOf(cs)}</span><span className="ks">专供价平均</span></span><span><span className="kv n">{cs.lead}</span><span className="ks">出货时效</span></span></div>
+          <div className="krow" style={{ gridTemplateColumns: '62px repeat(3, minmax(0,1fr))' }}><span className="kl">商品能力</span><span><span className="kv">{cs.goods.filter(inSquare).length}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--tx3)' }}> / {cs.goods.length}</span></span><span className="ks">已通过 / 供货商品</span></span><span><span className="kv n">{cs.newMonthly}</span><span className="ks">月上新</span></span><span><span className="kv n">{avgOf(cs)}</span><span className="ks">专供价平均</span></span></div>
         </div>
         <div style={{ fontSize: 12, color: 'var(--tx3)', marginTop: 10 }}>供货说明：{cs.note}</div>
       </section>
@@ -293,7 +292,7 @@ export default function StoreExclusive() {
               <div key={g.id} className="grow" style={{ display: 'grid', gridTemplateColumns: GGRID, gap: 12, alignItems: 'center', padding: '12px 8px', borderBottom: '1px solid var(--bd)' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                   <img src={IMG(g.img)} alt={g.name} style={{ width: 48, height: 48, flex: 'none', borderRadius: 8, objectFit: 'cover', border: '1px solid var(--bd)' }} />
-                  <span style={{ minWidth: 0 }}><b style={{ display: 'block', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{g.name}</b><span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 2 }}>{g.spec} · {g.stock}</span></span>
+                  <span style={{ minWidth: 0 }}><b style={{ display: 'block', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{g.name}</b><span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 2 }}>{g.spec} · {g.stock}</span><span style={{ display: 'block', fontSize: 12, color: 'var(--tx2)', marginTop: 2 }}>{g.supply} · {g.lead}</span></span>
                 </span>
                 <span>
                   <b className="num" style={{ fontSize: 14 }}>{money(g.now)}</b>
@@ -370,12 +369,13 @@ function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistN
     ? '供应商 ' + (rg.submitted || '').slice(5) + ' 提交的信息变更未在有效期内确认，商品已从资源广场和 ' + rg.prevMalls.length + ' 个商城撤下。重新审核通过后回到资源广场，需要再上架到商城。'
     : '供应商 ' + (rg.submitted || '').slice(5) + ' 提交变更并指定了确认有效期。确认前按原商品信息继续售卖；超期未确认会自动下架，之后需重新审核再上架、铺货到商城。'
   const prices = [
-    { l: rg.next ? '新报价（' + rg.ver + '，含税）' : '专供代发价（含税）', v: money(price), s: '一件代发 · 起订 1 件', hl: true },
+    { l: rg.next ? '新报价（' + rg.ver + '，含税）' : '专供代发价（含税）', v: money(price), s: rg.supply + ' · 起订 1 件', hl: true },
     { l: rg.next ? '当前有效价' : '市场价', v: rg.next ? money(rg.now) : money(rg.market), s: rg.next ? '审核通过前仍按此价供货' : '供应商填写' },
     { l: '平台同款参考价', v: rg.ref ? money(rg.ref) : '—', s: rg.ref ? '同品关联：猫超 / 京东同款' : '无可匹配同款' },
     { l: '建议零售价 · 毛利空间', v: money(rg.market), s: '按市场价售卖毛利 ' + ((1 - price / rg.market) * 100).toFixed(1) + '%' }
   ]
   const after = rg.cat.indexOf('卡券') === 0 ? '发码后不退' : '支持七天无理由退换货'
+  const sims = EX_SIMILAR[rg.id] || []
   const pending = rg.review === 'pending' || rg.review === 'expired'
   const passLabel = rg.review === 'expired' ? '重新审核通过 · 回到资源广场' : rg.type === 'chg' ? '确认变更 · 新信息立即生效' : '审核通过 · 进入资源广场'
   const doneText = rg.review === 'approved'
@@ -403,7 +403,8 @@ function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistN
             <img src={IMG(rg.img)} alt={rg.name} style={{ width: 180, height: 180, flex: 'none', borderRadius: 12, objectFit: 'cover', border: '1px solid var(--bd)' }} />
             <div style={{ minWidth: 0 }}>
               <b style={{ display: 'block', fontSize: 16, lineHeight: 1.5 }}>{rg.name}</b>
-              <div style={{ fontSize: 12, color: 'var(--tx2)', marginTop: 4 }}>{rg.spec} · {rg.stock} · {rg.lead}</div>
+              <div style={{ fontSize: 12, color: 'var(--tx2)', marginTop: 4 }}>{rg.spec} · {rg.stock}</div>
+              <div style={{ fontSize: 12, color: 'var(--tx2)', marginTop: 2 }}>{rg.supply} · {rg.lead}</div>
               <div style={{ fontSize: 12, color: 'var(--tx2)', marginTop: 2 }}>{rg.cat} · 品牌 {rg.brand}</div>
               <div style={{ fontWeight: 600, margin: '14px 0 6px' }}>主图检查</div>
               {ck.map((ok, i) => (
@@ -437,6 +438,30 @@ function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistN
               ))}
             </div>
             {pw.map((w) => <div key={w} style={{ display: 'flex', gap: 6, marginTop: 10, fontSize: 12, color: 'var(--warn)', lineHeight: 1.6 }}><span>!</span><span>{w}</span></div>)}
+          </div>
+
+          <div style={{ borderRadius: 14, background: 'var(--chip)', padding: '14px 16px', marginBottom: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
+              <span style={{ fontWeight: 600 }}>相似品对比</span>
+              <span style={{ fontSize: 12, color: 'var(--tx3)' }}>{sims.length ? sims.length + ' 个相似品 · 价差按本品' + (rg.next ? '新报价' : '专供价') + '计算' : '无匹配相似品'}</span>
+            </div>
+            {sims.map((s, i) => {
+              const diff = (s.price / price - 1) * 100
+              return (
+                <div key={s.name} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', borderBottom: i < sims.length - 1 ? '1px solid var(--line-1)' : 'none' }}>
+                  <img src={IMG(s.img)} alt={s.name} style={{ width: 40, height: 40, flex: 'none', borderRadius: 8, objectFit: 'cover', border: '1px solid var(--bd)' }} />
+                  <span style={{ flex: 1, minWidth: 0 }}>
+                    <b style={{ display: 'block', fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.name}</b>
+                    <span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 2 }}>{s.spec} · {s.supply} · {s.lead}</span>
+                  </span>
+                  <span style={{ flex: 'none', textAlign: 'right' }}>
+                    <span className="chip" style={{ display: 'inline-block', lineHeight: '20px', fontSize: 11 }}>{s.src}</span>
+                    <span style={{ display: 'block', marginTop: 2 }}><b className="num" style={{ fontSize: 14 }}>{money(s.price)}</b> <span style={{ fontSize: 12, fontWeight: 600, color: diff >= 0 ? 'var(--success)' : 'var(--warn)' }}>{diff >= 0 ? '高' : '低'} {Math.abs(diff).toFixed(1)}%</span></span>
+                  </span>
+                </div>
+              )
+            })}
+            {sims.length > 0 && <div style={{ fontSize: 12, color: 'var(--tx3)', marginTop: 8 }}>平台同款为平台售价，我的商城在售为你商城当前售价，仅供审核比价参考。</div>}
           </div>
 
           <div style={{ fontSize: 12, color: 'var(--tx2)', lineHeight: 1.7, marginBottom: 14 }}>售后：{after} · 发票：供应商开具商品增值税专票</div>
