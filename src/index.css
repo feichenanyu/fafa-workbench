@@ -51,6 +51,7 @@
 .pjrow:hover { background: var(--chip) !important; }
 .grow { transition: background-color .12s ease; }
 .grow:hover { background: var(--fill-1); }
+.gname:hover { color: var(--brand) !important; text-decoration: underline; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }

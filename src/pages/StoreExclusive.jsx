@@ -30,6 +30,7 @@ export default function StoreExclusive() {
   const [tab, setTab] = useState('goods')
   const [filter, setFilter] = useState('all')
   const [drawer, setDrawer] = useState('')
+  const [dtab, setDtab] = useState('review')
   const [reason, setReason] = useState('')
   const [reviews, setReviews] = useState({})
   const [relist, setRelist] = useState({})
@@ -292,7 +293,7 @@ export default function StoreExclusive() {
               <div key={g.id} className="grow" style={{ display: 'grid', gridTemplateColumns: GGRID, gap: 12, alignItems: 'center', padding: '12px 8px', borderBottom: '1px solid var(--bd)' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                   <img src={IMG(g.img)} alt={g.name} style={{ width: 48, height: 48, flex: 'none', borderRadius: 8, objectFit: 'cover', border: '1px solid var(--bd)' }} />
-                  <span style={{ minWidth: 0 }}><b style={{ display: 'block', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{g.name}</b><span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 2 }}>{g.spec} · {g.stock}</span><span style={{ display: 'block', fontSize: 12, color: 'var(--tx2)', marginTop: 2 }}>{g.supply} · {g.lead}</span></span>
+                  <span style={{ minWidth: 0 }}><button className="gname" style={{ display: 'block', width: '100%', border: 0, background: 'transparent', padding: 0, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, color: 'var(--tx1)', textAlign: 'left', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', cursor: 'pointer' }} title="查看商品详情" onClick={() => { setDrawer(g.id); setReason(''); setDtab('info') }}>{g.name}</button><span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 2 }}>{g.spec} · {g.stock}</span><span style={{ display: 'block', fontSize: 12, color: 'var(--tx2)', marginTop: 2 }}>{g.supply} · {g.lead}</span></span>
                 </span>
                 <span>
                   <b className="num" style={{ fontSize: 14 }}>{money(g.now)}</b>
@@ -306,7 +307,7 @@ export default function StoreExclusive() {
                   {g.malls.length > 0 ? malls.map((m) => <span key={m} className="chip" style={{ lineHeight: '22px', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m}</span>) : <span style={{ fontSize: 12, color: 'var(--tx3)' }}>{noMallText}</span>}
                 </span>
                 <span className="num" style={{ textAlign: 'right', fontWeight: 600 }}>{g.orders}</span>
-                <span style={{ textAlign: 'right' }}><button className={btnCls} style={{ height: 30, fontSize: 12 }} onClick={() => { setDrawer(g.id); setReason('') }}>{btn}</button></span>
+                <span style={{ textAlign: 'right' }}><button className={btnCls} style={{ height: 30, fontSize: 12 }} onClick={() => { setDrawer(g.id); setReason(''); setDtab(g.review === 'pending' || g.review === 'expired' ? 'review' : 'info') }}>{btn}</button></span>
               </div>
             )
           })}
@@ -350,12 +351,12 @@ export default function StoreExclusive() {
       )}
 
       {/* 审核抽屉 */}
-      {rg && <ReviewDrawer rg={rg} reason={reason} setReason={setReason} onClose={() => setDrawer('')} approve={approve} reject={reject} relistNow={relistNow} flash={flash} />}
+      {rg && <ReviewDrawer rg={rg} dtab={dtab} setDtab={setDtab} reason={reason} setReason={setReason} onClose={() => setDrawer('')} approve={approve} reject={reject} relistNow={relistNow} flash={flash} />}
     </Shell>
   )
 }
 
-function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistNow, flash }) {
+function ReviewDrawer({ rg, dtab, setDtab, reason, setReason, onClose, approve, reject, relistNow, flash }) {
   const price = rg.next || rg.now
   const ck = rg.checks || [1, 1, 1, 1]
   const ckT = ['尺寸 ≥ 800 × 800，清晰无拉伸', '无水印、二维码和联系方式', rg.imgWarn || '主图文字与专供价一致，无促销误导', '与商品名称、规格一致']
@@ -389,11 +390,19 @@ function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistN
       <div className="mask" onClick={onClose} />
       <aside className="drawer" role="dialog" aria-label="商品审核">
         <div className="drawer-head">
-          <span className="drawer-title">商品审核</span>
+          <span className="drawer-title">{dtab === 'info' ? '商品详情' : '商品审核'}</span>
           <span style={RS[rg.review][1]}>{type}</span>
           <button className="drawer-x" onClick={onClose} aria-label="关闭">×</button>
         </div>
         <div className="drawer-body">
+          <div className="pill-tabs" role="tablist" style={{ marginBottom: 14 }}>
+            {[['review', '审核信息'], ['info', '商品详情']].map(([k, label]) => (
+              <button key={k} role="tab" aria-selected={dtab === k} className={'pill-tab' + (dtab === k ? ' on' : '')} onClick={() => setDtab(k)}>{label}</button>
+            ))}
+          </div>
+          {dtab === 'info' ? (
+            <GoodsInfo rg={rg} pending={pending} onReview={() => setDtab('review')} />
+          ) : (<>
           {hasDue && (
             <div style={{ borderRadius: 12, padding: '10px 12px', marginBottom: 14, fontSize: 12, lineHeight: 1.7, background: rg.review === 'expired' ? 'rgba(229,72,77,.08)' : 'var(--warnbg)', color: rg.review === 'expired' ? '#C4323A' : 'var(--warn)' }}>
               <b style={{ display: 'block', fontSize: 14, marginBottom: 2 }}>{dueTitle}</b>{dueText}
@@ -413,6 +422,7 @@ function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistN
                   <span style={{ color: 'var(--tx2)' }}>{ckT[i]}</span>
                 </div>
               ))}
+              <div style={{ marginTop: 10 }}><button className="btn-ghost btn-sm" onClick={() => setDtab('info')}>查看完整商品详情 →</button></div>
             </div>
           </div>
 
@@ -487,8 +497,59 @@ function ReviewDrawer({ rg, reason, setReason, onClose, approve, reject, relistN
               {canRelist && <div style={{ marginTop: 10 }}><button className="btn-ai" style={{ height: 34 }} onClick={relistNow}>一键上架到原 {rg.prevMalls.length} 个商城</button></div>}
             </div>
           )}
+          </>)}
         </div>
       </aside>
     </>
+  )
+}
+
+function GoodsInfo({ rg, pending, onReview }) {
+  const after = rg.cat.indexOf('卡券') === 0 ? '发码后不退' : '支持七天无理由退换货'
+  const sec = { borderRadius: 14, background: 'var(--chip)', padding: '14px 16px', marginBottom: 14 }
+  const h = { fontWeight: 600, marginBottom: 10 }
+  const row = { display: 'grid', gridTemplateColumns: '88px minmax(0,1fr)', gap: 10, fontSize: 13, padding: '5px 0' }
+  const lab = { color: 'var(--tx3)' }
+  const basic = [
+    ['商品名称', rg.name],
+    ['商品类目', rg.cat],
+    ['商品品牌', rg.brand],
+    ['商品条码', rg.barcode || '—'],
+    ['商品卖点', rg.sell]
+  ]
+  const sale = [
+    ['规格', rg.spec],
+    ['库存', rg.stock],
+    ['供货方式', rg.supply],
+    ['出货时效', rg.lead],
+    ['专供代发价', money(rg.now) + '（含税）' + (rg.next ? ' · 新报价 ' + rg.ver + ' ' + money(rg.next) + '，审核通过后生效' : '')],
+    ['市场价', money(rg.market)],
+    ['起订量', '1 件']
+  ]
+  return (
+    <div>
+      <div style={sec}>
+        <div style={h}>基础信息</div>
+        <div style={{ display: 'flex', gap: 14, marginBottom: 10 }}>
+          <img src={IMG(rg.img)} alt={rg.name} style={{ width: 96, height: 96, flex: 'none', borderRadius: 10, objectFit: 'cover', border: '1px solid var(--bd)' }} />
+          <span style={{ fontSize: 12, color: 'var(--tx3)', lineHeight: 1.7 }}>主图 1 张<br />尺寸 ≥ 800 × 800<br />供应商上传</span>
+        </div>
+        {basic.map(([l, v]) => <div key={l} style={row}><span style={lab}>{l}</span><span style={{ color: 'var(--tx1)', minWidth: 0 }}>{v}</span></div>)}
+      </div>
+      <div style={sec}>
+        <div style={h}>销售信息</div>
+        {sale.map(([l, v]) => <div key={l} style={row}><span style={lab}>{l}</span><span className={l.indexOf('价') >= 0 ? 'num' : undefined} style={{ color: 'var(--tx1)', minWidth: 0 }}>{v}</span></div>)}
+      </div>
+      <div style={sec}>
+        <div style={h}>商品详情</div>
+        {(rg.detail || []).map((p) => <p key={p} style={{ margin: '0 0 8px', fontSize: 13, color: 'var(--tx2)', lineHeight: 1.8 }}>{p}</p>)}
+      </div>
+      <div style={sec}>
+        <div style={h}>资质与售后</div>
+        {(rg.quals || []).map((q) => <div key={q} style={{ display: 'flex', gap: 6, fontSize: 13, color: 'var(--tx2)', marginBottom: 6 }}><span style={{ color: 'var(--brand)', fontWeight: 700 }}>✓</span><span>{q}</span></div>)}
+        <div style={{ fontSize: 12, color: 'var(--tx2)', lineHeight: 1.7, marginTop: 8 }}>售后：{after} · 发票：供应商开具商品增值税专票</div>
+      </div>
+      {pending && <button className="btn-ai" style={{ width: '100%', justifyContent: 'center', height: 40 }} onClick={onReview}>返回审核 · 给出审核结论</button>}
+    </div>
   )
 }
