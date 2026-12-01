@@ -1,0 +1,63 @@
+export const BRAND = {
+  primary: '#0D9488',
+  primaryDeep: '#07514A',
+  primarySoft: '#3FAAA1',
+  primaryHover: '#0B7A70',
+  fillLight: '#E1F2F0',
+  fillLighter: '#DAEEED',
+  bg: '#F7F8F7',
+  surface: '#FFFFFF',
+  border: '#DCE4E1',
+  borderLight: '#E7EDEA',
+  text: '#1E2B2A',
+  textSecondary: '#566074',
+  amber: '#F59E0B',
+  amberDeep: '#B45309',
+  amberFill: '#FDF0DC',
+  danger: '#C2410C',
+  dangerFill: '#FBEAE2',
+  success: '#15803D',
+  successFill: '#E4F3E8',
+  info: '#3B4BB8',
+  infoFill: '#E8EAF8',
+}
+
+export const CHART_COLORS = ['#0D9488', '#F59E0B', '#3B4BB8', '#3FAAA1', '#C2410C', '#15803D', '#566074', '#07514A']
+
+export const antdTheme = {
+  token: {
+    colorPrimary: BRAND.primary,
+    colorInfo: BRAND.info,
+    colorSuccess: BRAND.success,
+    colorWarning: BRAND.amberDeep,
+    colorError: BRAND.danger,
+    colorText: BRAND.text,
+    colorTextSecondary: BRAND.textSecondary,
+    colorTextTertiary: '#6B7686',
+    colorBgLayout: BRAND.bg,
+    colorBgContainer: BRAND.surface,
+    colorBorder: BRAND.border,
+    colorBorderSecondary: BRAND.borderLight,
+    colorLink: BRAND.primaryHover,
+    borderRadius: 8,
+    controlHeight: 36,
+    fontSize: 14,
+    fontFamily:
+      "-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', system-ui, sans-serif",
+  },
+  components: {
+    Table: {
+      headerBg: '#F2F6F4',
+      headerColor: '#3E4C59',
+      rowHoverBg: '#F4FAF8',
+      borderColor: BRAND.borderLight,
+      cellPaddingBlock: 12,
+    },
+    Button: { primaryShadow: 'none', defaultShadow: 'none', dangerShadow: 'none', fontWeight: 500 },
+    Segmented: { itemSelectedBg: BRAND.primary, itemSelectedColor: '#FFFFFF', trackBg: '#EDF2F0' },
+    Tabs: { itemSelectedColor: BRAND.primaryDeep, inkBarColor: BRAND.primary, titleFontSize: 15 },
+    Tag: { borderRadiusSM: 4 },
+    Modal: { borderRadiusLG: 10 },
+    Drawer: { borderRadiusLG: 0 },
+  },
+}
