@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Tabs, Table, Button, Input, Select, DatePicker, Tag, Drawer, Descriptions, Timeline, Empty } from 'antd'
+import { ConfigProvider, Tabs, Table, Button, Input, Select, DatePicker, Tag, Drawer, Descriptions, Timeline, Empty } from 'antd'
+import zhCN from 'antd/locale/zh_CN'
 import { SearchOutlined, ReloadOutlined } from '@ant-design/icons'
 import dayjs from 'dayjs'
 import Shell from '../components/Shell'
 import { useToast } from '../components/Toast'
+import { antdTheme } from '../theme'
 import { CLAIM_STATUS, CLAIMS_FREIGHT, CLAIMS_QUALITY } from '../data/demo'
 
 const { RangePicker } = DatePicker
@@ -63,6 +65,7 @@ export default function Claims() {
   const counts = { freight: CLAIMS_FREIGHT.length, quality: CLAIMS_QUALITY.length }
 
   return (
+    <ConfigProvider theme={antdTheme} locale={zhCN}>
     <Shell defaultMod="order">
       <header className="page-head">
         <div>
@@ -162,5 +165,6 @@ export default function Claims() {
         )}
       </Drawer>
     </Shell>
+    </ConfigProvider>
   )
 }

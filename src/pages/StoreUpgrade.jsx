@@ -3,8 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Shell from '../components/Shell';
 import Faq from '../components/Faq';
 import { useToast } from '../components/Toast';
-import { UP_MAPS, UP_WHYS, UP_DIFFS, UP_FAQS, UP_MIG_ITEMS, UP_MIG_META } from '../data/demo';
-import ASSETS from '../data/assets';
+import { UP_MAPS, UP_WHYS, UP_DIFFS, UP_FAQS, UP_MIG_ITEMS, UP_MIG_META, IMG } from '../data/demo';
 
 const DIFF_TONE = { same: 'pill-muted', chg: 'pill-brand', nw: '', tbd: 'pill-warn' };
 const diffStyle = { nw: { background: '#C2410C', color: '#fff' } };
@@ -56,7 +55,7 @@ export default function StoreUpgrade() {
 
       {notUpgraded && (
         <section className="card" style={{ padding: '32px 28px', marginBottom: 16, textAlign: 'center' }}>
-          <img src={ASSETS['logo-mark.svg']} alt="" style={{ display: 'block', margin: '0 auto 16px', width: 46, height: 38 }} />
+          <img src={IMG('logo-mark.svg')} alt="" style={{ display: 'block', margin: '0 auto 16px', width: 46, height: 38 }} />
           <h2 style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 600 }}>把商品库升级为「我的店铺」</h2>
           <div style={{ maxWidth: 520, margin: '0 auto 24px', fontSize: 14, color: 'var(--tx2)', lineHeight: 1.8 }}>原来的「商品库 / 商品发布 / 商品导入」统一升级为一间你自己的店。商品、价格、已上架的商城关系都不变，升级后即可开始管理商品。</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, maxWidth: 720, margin: '0 auto 24px', textAlign: 'left' }}>
@@ -69,7 +68,7 @@ export default function StoreUpgrade() {
       {migrating && (
         <section className="card" style={{ padding: 28, marginBottom: 16 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14, marginBottom: 20 }}>
-            <img src={ASSETS['logo-mark.svg']} alt="" style={{ width: 38, height: 31, flex: 'none', marginTop: 4 }} />
+            <img src={IMG('logo-mark.svg')} alt="" style={{ width: 38, height: 31, flex: 'none', marginTop: 4 }} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 18, fontWeight: 600 }}>正在把商品迁入「我的店铺」</div>
               <div style={{ fontSize: 13, color: 'var(--tx2)', marginTop: 4, lineHeight: 1.7 }}>商品数据迁移预计需要数小时，迁移完成后会通知你。你可以离开本页，稍后再回来查询进度。</div>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Shell from '../components/Shell'
 import Faq from '../components/Faq'
 import { useToast } from '../components/Toast'
-import ASSETS from '../data/assets'
+import { IMG } from '../data/demo'
 
 const ORG = '杭州飞象福利科技'
 const DEF_MSG = '老张，咱们年货节的米油礼盒还是走你这边，开个专供店以后报价直接在系统里确认，不用再对表格了。'
@@ -206,7 +206,7 @@ export default function Invite() {
 
           <div className="pv">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingBottom: 12, borderBottom: '1px solid var(--bd)', marginBottom: 14 }}>
-              <img src={ASSETS['logo-mark.svg']} alt="" style={{ width: 26, height: 21 }} />
+              <img src={IMG('logo-mark.svg')} alt="" style={{ width: 26, height: 21 }} />
               <b style={{ fontSize: 13 }}>采发发 · 卖家</b>
               <span style={{ fontSize: 12, color: 'var(--tx3)' }}>专供店 · 给自己的客户供货</span>
               <a href="#" style={{ marginLeft: 'auto', fontSize: 12 }} onClick={loginClick}>{pvLogin}</a>

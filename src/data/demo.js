@@ -1,6 +1,5 @@
 // 采发发会员端 · 演示数据（与原 demo 逐字对齐）
-import ASSETS from './assets';
-export const IMG = (n) => ASSETS[n];
+export const IMG = (n) => import.meta.env.BASE_URL + 'images/' + n;
 
 // ---------- 顶部组织切换 ----------
 export const ORGS = [

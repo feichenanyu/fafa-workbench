@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { MENU, RAIL_ICONS, ORGS, ORG_KEY } from '../data/demo';
-import ASSETS from '../data/assets';
+import { MENU, RAIL_ICONS, ORGS, ORG_KEY, IMG } from '../data/demo';
 import { useToast } from './Toast';
 
 const readOrg = () => {
@@ -79,7 +78,7 @@ export default function Shell({ defaultMod = 'home', spotKey = '', spotPopover =
     <div className="app">
       <header className="gheader">
         <div className="brand">
-          <img className="brand-logo" src={ASSETS['logo-88buys.png']} alt="88buys 采发发" />
+          <img className="brand-logo" src={IMG('logo-88buys.png')} alt="88buys 采发发" />
           <span className="brand-badge">会员端</span>
         </div>
         <span className="vdiv" style={{ height: 20 }} />
@@ -153,7 +152,7 @@ export default function Shell({ defaultMod = 'home', spotKey = '', spotPopover =
       <div className="body">
         <div className="railwrap" onMouseLeave={railLeave}>
           <nav className="rail" aria-label="模块">
-            <div className="rail-logo"><img src={ASSETS['logo-mark.svg']} alt="88buys" /></div>
+            <div className="rail-logo"><img src={IMG('logo-mark.svg')} alt="88buys" /></div>
             {MENU.map((g) => {
               const on = g.id === curMod;
               const dot = g.id !== 'fav' && !g.link && (g.sections || []).some((s) => s.items.some((it) => it.isNew));
