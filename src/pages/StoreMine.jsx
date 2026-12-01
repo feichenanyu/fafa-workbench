@@ -4,7 +4,7 @@ import { useToast } from '../components/Toast'
 import { MINE_SHOP, MINE_PRODUCTS, MINE_ADD_METHODS, IMG } from '../data/demo'
 
 const money = (v) => (v ? '¥' + Number(v).toFixed(2) : '—')
-const GRID = 'minmax(0,2.4fr) .9fr .9fr .9fr minmax(0,1.1fr) minmax(0,1.4fr) .7fr .9fr'
+const GRID = 'minmax(0,2.6fr) .9fr .9fr .9fr minmax(0,1.1fr) minmax(0,1.2fr) .7fr .9fr'
 const PTABS = [['on', '已上架'], ['off', '已下架'], ['draft', '草稿']]
 
 export default function StoreMine() {
@@ -119,8 +119,8 @@ export default function StoreMine() {
 
         {view === 'list' && list.length > 0 && (
         <div className="hscroll">
-        <div style={{ minWidth: 980 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 12, padding: 8, fontSize: 12, color: 'var(--tx3)', borderBottom: '1px solid var(--bd)' }}>
+        <div style={{ minWidth: 1080 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 12, padding: '10px 8px', fontSize: 12, color: 'var(--tx3)', borderBottom: '1px solid var(--bd)' }}>
           <span>商品信息</span>
           <span style={{ textAlign: 'right' }}>成本价</span>
           <span style={{ textAlign: 'right' }}>市场价</span>
@@ -132,13 +132,13 @@ export default function StoreMine() {
         </div>
 
         {list.map((p) => (
-          <div key={p.code} className="grow" style={{ display: 'grid', gridTemplateColumns: GRID, gap: 12, alignItems: 'center', padding: '12px 8px', borderBottom: '1px solid var(--bd)' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-              <img src={IMG(p.img)} alt={p.name} style={{ width: 48, height: 48, flex: 'none', borderRadius: 8, objectFit: 'cover', border: '1px solid var(--bd)' }} />
+          <div key={p.code} className="grow" style={{ display: 'grid', gridTemplateColumns: GRID, gap: 12, alignItems: 'center', padding: '16px 8px', borderBottom: '1px solid var(--line-1)' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
+              <img src={IMG(p.img)} alt={p.name} style={{ width: 96, height: 96, flex: 'none', borderRadius: 10, objectFit: 'cover', border: '1px solid var(--bd)' }} />
               <span style={{ minWidth: 0 }}>
-                <b style={{ display: 'block', fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</b>
-                <span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 2 }}>{p.code} · {p.specs}</span>
-                {p.src && <span className="chip" style={{ lineHeight: '20px', marginTop: 4, display: 'inline-block' }}>{p.src}</span>}
+                <b style={{ display: 'block', fontSize: 15, fontWeight: 600, lineHeight: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</b>
+                <span style={{ display: 'block', fontSize: 12, color: 'var(--tx3)', marginTop: 4 }}>{p.code} · {p.specs}</span>
+                {p.src && <span className="chip" style={{ lineHeight: '20px', marginTop: 6, display: 'inline-block' }}>{p.src}</span>}
               </span>
             </span>
             <span className="num" style={{ textAlign: 'right' }}>{money(p.cost)}</span>
@@ -148,13 +148,13 @@ export default function StoreMine() {
               <span style={{ display: 'block' }}>{p.stock}</span>
               <span style={{ display: 'block', color: 'var(--tx3)' }}>{p.lead}</span>
             </span>
-            <span style={{ display: 'flex', flexWrap: 'wrap', gap: 4, minWidth: 0 }}>
+            <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4, minWidth: 0 }}>
               {p.malls.length > 0
-                ? p.malls.map((m) => <span key={m} className="chip" style={{ lineHeight: '22px' }}>{m}</span>)
+                ? p.malls.map((m) => <span key={m} className="chip" style={{ lineHeight: '22px', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m}</span>)
                 : <span style={{ fontSize: 12, color: 'var(--tx3)' }}>{noMallText(p)}</span>}
             </span>
             <span className="num" style={{ textAlign: 'right', fontWeight: 600 }}>{p.orders}</span>
-            <span style={{ textAlign: 'right', fontSize: 12, display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+            <span style={{ textAlign: 'right', fontSize: 13, display: 'flex', gap: 14, justifyContent: 'flex-end' }}>
               <a href="#" onClick={(e) => { e.preventDefault(); flash(`进入「${act1(p)}」（复用卖家侧商品管理）`) }}>{act1(p)}</a>
               <a href="#" onClick={(e) => { e.preventDefault(); flash(`「${act2(p)}」（复用卖家侧商品管理）`) }}>{act2(p)}</a>
             </span>
