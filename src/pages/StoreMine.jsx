@@ -10,6 +10,7 @@ const PTABS = [['on', '已上架'], ['off', '已下架'], ['draft', '草稿']]
 export default function StoreMine() {
   const flash = useToast()
   const [tab, setTab] = useState('on')
+  const [view, setView] = useState('list')
   const [add, setAdd] = useState(false)
   const [q, setQ] = useState('')
 
@@ -99,8 +100,24 @@ export default function StoreMine() {
             />
           </label>
           <button className="btn-ghost" style={{ height: 32 }} onClick={() => flash('筛选（复用卖家侧商品管理）')}>筛选</button>
+          <div className="vtoggle" role="group" aria-label="商品展示方式">
+            <button className={view === 'list' ? 'on' : ''} aria-pressed={view === 'list'} title="列表视图" onClick={() => setView('list')}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="2.2" height="2.2" rx=".7" /><rect x="6" y="3.35" width="8" height="1.5" rx=".75" /><rect x="2" y="6.9" width="2.2" height="2.2" rx=".7" /><rect x="6" y="7.25" width="8" height="1.5" rx=".75" /><rect x="2" y="10.8" width="2.2" height="2.2" rx=".7" /><rect x="6" y="11.15" width="8" height="1.5" rx=".75" /></svg>
+            </button>
+            <button className={view === 'grid' ? 'on' : ''} aria-pressed={view === 'grid'} title="卡片视图" onClick={() => setView('grid')}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="5.2" height="5.2" rx="1.4" /><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.4" /><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.4" /><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.4" /></svg>
+            </button>
+          </div>
         </div>
 
+        {list.length === 0 && (
+          <div className="empty">
+            没有匹配的商品
+            {kw && <button className="btn-ghost btn-sm" onClick={() => setQ('')}>清空搜索</button>}
+          </div>
+        )}
+
+        {view === 'list' && list.length > 0 && (
         <div className="hscroll">
         <div style={{ minWidth: 980 }}>
         <div style={{ display: 'grid', gridTemplateColumns: GRID, gap: 12, padding: 8, fontSize: 12, color: 'var(--tx3)', borderBottom: '1px solid var(--bd)' }}>
@@ -113,13 +130,6 @@ export default function StoreMine() {
           <span style={{ textAlign: 'right' }}>近 30 天订单</span>
           <span style={{ textAlign: 'right' }}>操作</span>
         </div>
-
-        {list.length === 0 && (
-          <div className="empty">
-            没有匹配的商品
-            {kw && <button className="btn-ghost btn-sm" onClick={() => setQ('')}>清空搜索</button>}
-          </div>
-        )}
 
         {list.map((p) => (
           <div key={p.code} className="grow" style={{ display: 'grid', gridTemplateColumns: GRID, gap: 12, alignItems: 'center', padding: '12px 8px', borderBottom: '1px solid var(--bd)' }}>
@@ -152,6 +162,44 @@ export default function StoreMine() {
         ))}
         </div>
         </div>
+        )}
+
+        {view === 'grid' && list.length > 0 && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 12, padding: '4px 0 8px' }}>
+          {list.map((p) => (
+            <div key={p.code} className="card lift" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: 'none' }}>
+              <div style={{ position: 'relative', aspectRatio: '1 / 1', background: 'var(--fill-1)' }}>
+                <img src={IMG(p.img)} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                {p.src && <span className="chip" style={{ position: 'absolute', left: 8, top: 8, lineHeight: '20px', fontSize: 11, background: 'rgba(255,255,255,.92)' }}>{p.src}</span>}
+              </div>
+              <div style={{ padding: '12px 14px 14px', display: 'flex', flexDirection: 'column', gap: 7, flex: 1 }}>
+                <b style={{ fontSize: 14, fontWeight: 600, lineHeight: 1.45, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', minHeight: 40 }}>{p.name}</b>
+                <span style={{ fontSize: 12, color: 'var(--tx3)' }}>{p.code} · {p.specs}</span>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                  <b className="num" style={{ fontSize: 20, fontWeight: 700, color: 'var(--brand)' }}>{money(p.sale)}</b>
+                  <span style={{ fontSize: 11, color: 'var(--tx3)' }}>建议售价</span>
+                  {p.market > 0 && <span className="num" style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--tx3)', textDecoration: 'line-through' }}>{money(p.market)}</span>}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--tx2)' }}>成本 <span className="num">{money(p.cost)}</span> · {p.stock}</div>
+                <div style={{ fontSize: 12, color: 'var(--tx3)' }}>{p.lead}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, minHeight: 22 }}>
+                  {p.malls.length > 0
+                    ? p.malls.slice(0, 2).map((m) => <span key={m} className="chip" style={{ lineHeight: '20px', fontSize: 11, maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m}</span>)
+                    : <span style={{ fontSize: 12, color: 'var(--tx3)' }}>{noMallText(p)}</span>}
+                  {p.malls.length > 2 && <span className="chip" style={{ lineHeight: '20px', fontSize: 11 }}>+{p.malls.length - 2}</span>}
+                </div>
+                <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: 10, paddingTop: 10, borderTop: '1px solid var(--line-1)' }}>
+                  <span style={{ fontSize: 12, color: 'var(--tx3)' }}>近 30 天 <b className="num" style={{ color: 'var(--tx1)' }}>{p.orders}</b> 单</span>
+                  <span style={{ marginLeft: 'auto', display: 'flex', gap: 10, fontSize: 12 }}>
+                    <a href="#" onClick={(e) => { e.preventDefault(); flash(`进入「${act1(p)}」（复用卖家侧商品管理）`) }}>{act1(p)}</a>
+                    <a href="#" onClick={(e) => { e.preventDefault(); flash(`「${act2(p)}」（复用卖家侧商品管理）`) }}>{act2(p)}</a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 8px 2px', fontSize: 12, color: 'var(--tx3)', flexWrap: 'wrap' }}>
           <span>批量操作：</span>

@@ -52,6 +52,11 @@
 .grow { transition: background-color .12s ease; }
 .grow:hover { background: var(--fill-1); }
 .gname:hover { color: var(--brand) !important; text-decoration: underline; }
+.vtoggle { display: inline-flex; border: 1px solid var(--bd); border-radius: 8px; overflow: hidden; background: var(--solid); }
+.vtoggle button { width: 34px; height: 32px; border: 0; background: transparent; color: var(--tx3); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
+.vtoggle button + button { border-left: 1px solid var(--bd); }
+.vtoggle button:hover { background: var(--fill-1); color: var(--tx2); }
+.vtoggle button.on { background: var(--brand-a08); color: var(--brand); }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
